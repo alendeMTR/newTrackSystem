@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Daily Tracker</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="top-bar">
+  <h1>Daily Tracker</h1>
+
+  <div class="links-box">
+    <a href="/html/rules.html">Rules</a>
+    <a href="/html/schedule.html">Schedule</a>
+  </div>
+
+  <label class="theme-toggle">
+    <input type="checkbox" id="themeToggle">
+    <span></span>
+  </label>
+</div>
+
+<div class="container">
+  <p id="date"></p>
+
+  <div class="grid">
+    <label>Sleep <input type="number" id="sleep" min="0" max="10"></label>
+    <label>Study <input type="number" id="study" min="0" max="10"></label>
+    <label>English <input type="number" id="english" min="0" max="10"></label>
+    <label>Sport <input type="number" id="sport" min="0" max="10"></label>
+    <label>Recovery <input type="number" id="recovery" min="0" max="10"></label>
+    <label>Nutrition <input type="number" id="nutrition" min="0" max="10"></label>
+    <label>Focus <input type="number" id="focus" min="0" max="10"></label>
+  </div>
+
+  <textarea id="notes" placeholder="Notes (optional)"></textarea>
+  <button id="saveNoteBtn">Save Note</button>
+
+  <button id="saveBtn">Save Day</button>
+
+  <div id="result" class="result">
+    Day Score: <span id="score">—</span>
+  </div>
+
+  <h3>Notes history</h3>
+  <ul id="notesList"></ul>
+
+  <h3>Weekly Average</h3>
+  <p id="weeklyAvg">—</p>
+
+  <div class="chart-box">
+    <canvas id="chart"></canvas>
+  </div>
+
+  <button id="clearBtn" class="danger">Clear all data</button>
+</div>
+
+<script src="/js/script.js"></script>
+</body>
+</html>

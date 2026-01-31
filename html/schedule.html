@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schedule</title>
+
+<style>
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --text: #1f2937;
+  --accent: #4f46e5;
+  --border: #e5e7eb;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e5e7eb;
+  --border: #334155;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 14px;
+  padding: 10px 16px;
+  align-items: center;
+  z-index: 1000;
+}
+
+.topbar a {
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.topbar input {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+}
+
+.toggle {
+  width: 42px;
+  height: 22px;
+  background: var(--border);
+  border-radius: 999px;
+  position: relative;
+  cursor: pointer;
+}
+
+.toggle::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: white;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+
+body.dark .toggle::after {
+  transform: translateX(20px);
+}
+
+.container {
+  max-width: 900px;
+  margin: 90px auto 40px;
+  background: var(--card);
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+h1, h2, h3 {
+  color: var(--accent);
+}
+
+.section {
+  margin-bottom: 28px;
+}
+
+ul {
+  padding-left: 18px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+}
+
+th {
+  background: rgba(79,70,229,0.08);
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <a href="index.html">Tracker</a>
+  <a href="rules.html">Rules</a>
+  <a href="schedule.html">Schedule</a>
+  <input id="search" placeholder="Search schedule...">
+  <div class="toggle" id="themeToggle"></div>
+</div>
+
+<div class="container" id="content">
+
+  <h1>Preparation Schedule — Phase 1</h1>
+
+  <div class="section">
+    <h2>Initial Data</h2>
+    <ul>
+      <li>Age: 14, Grade: 8</li>
+      <li>School: IT school, 5 days/week (09:00–16:35)</li>
+      <li>Sport: Muay Thai — Tue / Thu / Sat (17:30–19:30)</li>
+      <li>Goal: Move to USA, finish high school there</li>
+      <li>Constraints: rest, social life, no burnout</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Main Principles</h2>
+    <ul>
+      <li>Stability > heroism</li>
+      <li>English as working language</li>
+      <li>No zeros</li>
+      <li>No overload</li>
+      <li>1–2 study blocks per day max</li>
+      <li>Subjects gradually switch to English</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Preparation Phases</h2>
+    <p><b>Phase 1 — “Base” (8–10 weeks before moving)</b><br>
+    Goal: solid 6–7 grade level, no gaps.</p>
+
+    <p><b>Phase 2 — “Adaptation” (after moving)</b><br>
+    Goal: A / A- in on-level subjects.</p>
+  </div>
+
+  <div class="section">
+    <h2>Weekly Load (Phase 1)</h2>
+    <table>
+      <tr><th>Subject</th><th>Hours / week</th></tr>
+      <tr><td>Math</td><td>4</td></tr>
+      <tr><td>English</td><td>4</td></tr>
+      <tr><td>Physics</td><td>3</td></tr>
+      <tr><td>Biology</td><td>2</td></tr>
+      <tr><td>Chemistry</td><td>2</td></tr>
+      <tr><td>History + Geography</td><td>2</td></tr>
+      <tr><td>IT (school)</td><td>2</td></tr>
+      <tr><td>IT (projects)</td><td>3–4</td></tr>
+      <tr><th>Total</th><th>22–24</th></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Weekdays</h2>
+    <ul>
+      <li>06:45–07:30 — light block (EN only)
+        <ul>
+          <li>Mon / Wed / Fri — English</li>
+          <li>Tue / Thu — History or Geography</li>
+        </ul>
+      </li>
+      <li>09:00–16:35 — School</li>
+      <li>17:30–19:30 — Muay Thai (Tue / Thu)</li>
+      <li>20:00–20:40 — Dinner + rest</li>
+      <li>20:40–21:30 — Main study block
+        <ul>
+          <li>Mon — Physics</li>
+          <li>Tue — Biology</li>
+          <li>Wed — Chemistry</li>
+          <li>Thu — IT (school)</li>
+          <li>Fri — English (listening / speaking)</li>
+        </ul>
+      </li>
+      <li>21:30–22:15 — Free time</li>
+      <li>22:30 — Sleep</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Weekends</h2>
+    <ul>
+      <li><b>Saturday</b>
+        <ul>
+          <li>10:00–11:30 — IT projects</li>
+          <li>12:00–13:00 — Math / logic (SAT base)</li>
+          <li>17:30–19:30 — Muay Thai</li>
+          <li>Evening — free</li>
+        </ul>
+      </li>
+      <li><b>Sunday</b>
+        <ul>
+          <li>11:00–12:00 — Review weak points</li>
+          <li>12:00–13:00 — English (video / reading)</li>
+          <li>Rest of day — full recovery</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Minimum Topics</h2>
+    <ul>
+      <li>Physics — motion, force, energy</li>
+      <li>Biology — cell, DNA, systems</li>
+      <li>Chemistry — atom, molecule, periodic table</li>
+      <li>History / Geography — ancient civilizations, world map</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Control</h2>
+    <ul>
+      <li>Average Daily Score ≥ 7</li>
+      <li>No days below 5</li>
+      <li>No subject zeros</li>
+      <li>English feels less scary</li>
+    </ul>
+    <p>If average &lt; 7 for 2 weeks — simplify plan, not yourself.</p>
+  </div>
+
+</div>
+
+<script>
+const toggle = document.getElementById("themeToggle");
+const search = document.getElementById("search");
+const content = document.getElementById("content");
+
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+}
+
+toggle.onclick = () => {
+  document.body.classList.toggle("dark");
+  localStorage.setItem(
+    "theme",
+    document.body.classList.contains("dark") ? "dark" : "light"
+  );
+};
+
+search.oninput = () => {
+  const q = search.value.toLowerCase();
+  content.querySelectorAll("p, li, h2, h3, td").forEach(el => {
+    el.style.display = el.textContent.toLowerCase().includes(q) ? "" : "none";
+  });
+};
+</script>
+
+</body>
+</html>
